@@ -1,141 +1,234 @@
-import { useState, useEffect } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
-import { Menu, X } from 'lucide-react';
+import { useEffect, useState } from "react";
+import { motion, AnimatePresence } from "framer-motion";
+import { Menu, X } from "lucide-react";
+import logo from "../assets/images/logo.png";
 
 const navLinks = [
-  { name: 'Home', href: '#home' },
-  { name: 'About', href: '#about' },
-  { name: 'Services', href: '#services' },
-  { name: 'Blog', href: '#blog' },
-  { name: 'Contact', href: '#contact' },
+  { name: "Home", href: "#home" },
+  { name: "About", href: "#about" },
+  { name: "Services", href: "#services" },
+  { name: "Blog", href: "#blog" },
+  { name: "Contact", href: "#contact" },
 ];
 
 const Navbar = () => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
-  const [activeSection, setActiveSection] = useState('home');
+  const [activeSection, setActiveSection] = useState("home");
 
   useEffect(() => {
     const handleScroll = () => {
-      setIsScrolled(window.scrollY > 50);
-      
-      const sections = navLinks.map(link => link.href.replace('#', ''));
-      for (const section of sections.reverse()) {
+      const scrollPosition = window.scrollY;
+
+      // Navbar background on scroll
+      setIsScrolled(scrollPosition > 50);
+
+      // Detect active section
+      const sections = navLinks
+        .map((link) => link.href.replace("#", ""))
+        .reverse();
+
+      for (const section of sections) {
         const element = document.getElementById(section);
-        if (element && window.scrollY >= element.offsetTop - 150) {
+
+        if (
+          element &&
+          scrollPosition >= element.offsetTop - 180
+        ) {
           setActiveSection(section);
           break;
         }
       }
     };
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
+
+    window.addEventListener("scroll", handleScroll);
+
+    // Run once on page load
+    handleScroll();
+
+    return () => {
+      window.removeEventListener("scroll", handleScroll);
+    };
   }, []);
 
+  // Smooth scroll
   const scrollToSection = (href: string) => {
-    const element = document.getElementById(href.replace('#', ''));
+    const sectionId = href.replace("#", "");
+    const element = document.getElementById(sectionId);
+
     if (element) {
-      element.scrollIntoView({ behavior: 'smooth' });
+      element.scrollIntoView({
+        behavior: "smooth",
+        block: "start",
+      });
     }
+
+    setActiveSection(sectionId);
     setIsMobileMenuOpen(false);
   };
 
   return (
     <header className="fixed top-0 left-0 right-0 z-50">
-      {/* Main Navbar */}
+      {/* ================= NAVBAR ================= */}
       <motion.nav
         initial={{ y: -100 }}
         animate={{ y: 0 }}
         transition={{ duration: 0.5 }}
-        className="transition-all duration-300"
-        style={{ background: 'hsl(192 30% 18%)' }}
+        className={`w-full transition-all duration-300 ${
+          isScrolled ? "shadow-lg" : ""
+        }`}
+        style={{
+          background: isScrolled
+            ? "hsl(192 30% 16% / 0.98)"
+            : "hsl(192 30% 18%)",
+        }}
       >
         <div className="container mx-auto px-4 flex items-center justify-between">
-          {/* Logo - Left */}
-          <a 
-            href="#home" 
-            onClick={(e) => { e.preventDefault(); scrollToSection('#home'); }} 
-            className="flex items-center py-4 md:py-5"
-          >
-            <span className="font-display font-bold text-xl md:text-2xl text-white italic">
-              Equatorial IT
-            </span>
-          </a>
 
-          {/* Desktop Nav Links + CTA - Right aligned */}
+          {/* ================= LOGO ================= */}
+          <button
+            type="button"
+            onClick={() => scrollToSection("#home")}
+            className="flex items-center py-3 md:py-4 focus:outline-none"
+            aria-label="Equatorial IT Home"
+          >
+            <img
+              src={logo}
+              alt="Equatorial IT"
+              className="h-16 md:h-20 lg:h-24 w-auto object-contain"
+            />
+          </button>
+
+          {/* ================= DESKTOP MENU ================= */}
           <div className="hidden lg:flex items-center">
-            {navLinks.map((link) => (
-              <button
-                key={link.href}
-                onClick={() => scrollToSection(link.href)}
-                className={`px-5 xl:px-6 py-5 text-sm md:text-base font-medium transition-all duration-300 ${
-                  activeSection === link.href.replace('#', '')
-                    ? 'text-white'
-                    : 'text-white/70 hover:text-white hover:bg-white/5'
-                }`}
-                style={{ 
-                  background: activeSection === link.href.replace('#', '') 
-                    ? 'hsl(180 40% 35%)' 
-                    : 'transparent'
-                }}
-              >
-                {link.name}
-              </button>
-            ))}
-            
-            {/* CTA Button */}
+
+            {navLinks.map((link) => {
+              const sectionId = link.href.replace("#", "");
+              const isActive = activeSection === sectionId;
+
+              return (
+                <button
+                  key={link.href}
+                  type="button"
+                  onClick={() => scrollToSection(link.href)}
+                  className={`px-5 xl:px-6 py-5 text-sm md:text-base font-medium transition-all duration-300 ${
+                    isActive
+                      ? "text-white"
+                      : "text-white/70 hover:text-white"
+                  }`}
+                  style={{
+                    background: isActive
+                      ? "hsl(180 40% 35%)"
+                      : "transparent",
+                  }}
+                >
+                  {link.name}
+                </button>
+              );
+            })}
+
+            {/* ================= DESKTOP CTA ================= */}
             <button
-              onClick={() => scrollToSection('#contact')}
-              className="ml-4 px-6 xl:px-8 py-3 text-sm md:text-base font-bold text-white transition-all duration-300 hover:brightness-110 rounded-sm"
-              style={{ background: 'linear-gradient(135deg, hsl(25 85% 55%) 0%, hsl(20 80% 50%) 100%)' }}
+              type="button"
+              onClick={() => scrollToSection("#contact")}
+              className="ml-4 px-6 xl:px-8 py-3 text-sm md:text-base font-bold text-white rounded-sm transition-all duration-300 hover:brightness-110"
+              style={{
+                background:
+                  "linear-gradient(135deg, hsl(25 85% 55%) 0%, hsl(20 80% 50%) 100%)",
+              }}
             >
               Get In Touch
             </button>
           </div>
 
-          {/* Mobile Menu Button */}
+          {/* ================= MOBILE MENU BUTTON ================= */}
           <button
-            onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-            className="lg:hidden p-3 text-white"
-            aria-label="Toggle menu"
+            type="button"
+            onClick={() =>
+              setIsMobileMenuOpen((previous) => !previous)
+            }
+            className="lg:hidden p-3 text-white focus:outline-none"
+            aria-label={
+              isMobileMenuOpen
+                ? "Close navigation menu"
+                : "Open navigation menu"
+            }
+            aria-expanded={isMobileMenuOpen}
           >
-            {isMobileMenuOpen ? <X size={26} /> : <Menu size={26} />}
+            {isMobileMenuOpen ? (
+              <X size={26} />
+            ) : (
+              <Menu size={26} />
+            )}
           </button>
         </div>
 
-        {/* Mobile Menu */}
+        {/* ================= MOBILE MENU ================= */}
         <AnimatePresence>
           {isMobileMenuOpen && (
             <motion.div
-              initial={{ opacity: 0, height: 0 }}
-              animate={{ opacity: 1, height: 'auto' }}
-              exit={{ opacity: 0, height: 0 }}
+              initial={{
+                opacity: 0,
+                height: 0,
+              }}
+              animate={{
+                opacity: 1,
+                height: "auto",
+              }}
+              exit={{
+                opacity: 0,
+                height: 0,
+              }}
+              transition={{
+                duration: 0.25,
+              }}
               className="lg:hidden overflow-hidden"
-              style={{ background: 'hsl(192 30% 16%)' }}
+              style={{
+                background: "hsl(192 30% 16%)",
+              }}
             >
               <div className="p-4 flex flex-col gap-1">
-                {navLinks.map((link) => (
-                  <button
-                    key={link.href}
-                    onClick={() => scrollToSection(link.href)}
-                    className={`px-4 py-3 rounded-md text-left text-base transition-colors ${
-                      activeSection === link.href.replace('#', '')
-                        ? 'text-white font-medium'
-                        : 'text-white/70 hover:text-white'
-                    }`}
-                    style={{ 
-                      background: activeSection === link.href.replace('#', '') 
-                        ? 'hsl(180 40% 35%)' 
-                        : 'transparent'
-                    }}
-                  >
-                    {link.name}
-                  </button>
-                ))}
-                <button 
-                  onClick={() => scrollToSection('#contact')} 
-                  className="text-center mt-3 py-3 rounded-md text-white font-bold text-base"
-                  style={{ background: 'linear-gradient(135deg, hsl(25 85% 55%) 0%, hsl(20 80% 50%) 100%)' }}
+
+                {/* Mobile Links */}
+                {navLinks.map((link) => {
+                  const sectionId = link.href.replace("#", "");
+                  const isActive =
+                    activeSection === sectionId;
+
+                  return (
+                    <button
+                      key={link.href}
+                      type="button"
+                      onClick={() =>
+                        scrollToSection(link.href)
+                      }
+                      className={`w-full px-4 py-3 rounded-md text-left text-base transition-all duration-200 ${
+                        isActive
+                          ? "text-white font-medium"
+                          : "text-white/70 hover:text-white"
+                      }`}
+                      style={{
+                        background: isActive
+                          ? "hsl(180 40% 35%)"
+                          : "transparent",
+                      }}
+                    >
+                      {link.name}
+                    </button>
+                  );
+                })}
+
+                {/* Mobile CTA */}
+                <button
+                  type="button"
+                  onClick={() =>
+                    scrollToSection("#contact")
+                  }
+                  className="w-full text-center mt-3 py-3 rounded-md text-white font-bold text-base transition-all duration-300 hover:brightness-110"
+                  style={{
+                    background:
+                      "linear-gradient(135deg, hsl(25 85% 55%) 0%, hsl(20 80% 50%) 100%)",
+                  }}
                 >
                   Get In Touch
                 </button>
