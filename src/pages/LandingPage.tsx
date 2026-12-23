@@ -37,7 +37,7 @@ import serviceSupportImg from '@/assets/images/service-support.jpg';
 
 // Navigation links
 const contactEmail = 'info@equatorialit.com';
-const dubaiAddress = '401-F, Aspin Commercial Tower, Trade Centre 1, Sheikh Zayed Rd, Dubai, United Arab Emirates';
+const dubaiAddress = '401-023, Aspin Commercial Tower, Trade Centre 1, Sheikh Zayed Rd, Dubai, United Arab Emirates';
 
 const navLinks = [
   { name: 'Home', href: '#home' },
