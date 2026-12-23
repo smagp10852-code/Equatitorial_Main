@@ -36,6 +36,9 @@ import serviceMarketingImg from '@/assets/images/service-marketing.jpg';
 import serviceSupportImg from '@/assets/images/service-support.jpg';
 
 // Navigation links
+const contactEmail = 'info@equatorialit.com';
+const dubaiAddress = '401-F, Aspin Commercial Tower, Trade Centre 1, Sheikh Zayed Rd, Dubai, United Arab Emirates';
+
 const navLinks = [
   { name: 'Home', href: '#home' },
   { name: 'About', href: '#about' },
@@ -549,9 +552,10 @@ const LandingPage = () => {
             >
               <div className="space-y-4 md:space-y-6 mb-8">
                 {[
-                  { icon: MapPin, label: 'Address', text: 'FDRK4555, Compass Building, Al Shohada Road, AL Hamra Industrial Zone-FZ, Ras Al Khaimah, UAE' },
+                  { icon: MapPin, label: 'Ras Al Khaimah Office', text: 'FDRK4555, Compass Building, Al Shohada Road, AL Hamra Industrial Zone-FZ, Ras Al Khaimah, UAE' },
+                  { icon: MapPin, label: 'Dubai Office', text: dubaiAddress },
                   { icon: Phone, label: 'Phone', text: '+971 542423283' },
-                  { icon: Mail, label: 'Email', text: ' equatorialitservice@gmail.com' },
+                  { icon: Mail, label: 'Email', text: contactEmail },
                 ].map((item, i) => (
                   <div key={i} className="flex gap-3 md:gap-4">
                     <div className="w-10 h-10 md:w-12 md:h-12 rounded-lg bg-primary/10 flex items-center justify-center flex-shrink-0">
@@ -559,7 +563,9 @@ const LandingPage = () => {
                     </div>
                     <div>
                       <p className="font-medium mb-0.5 md:mb-1 text-sm md:text-base">{item.label}</p>
-                      <p className="text-xs md:text-sm text-muted-foreground">{item.text}</p>
+                      <p className="text-xs md:text-sm text-muted-foreground">{item.icon === Mail ? (
+                          <a href={`mailto:${contactEmail}`} className="hover:underline">{contactEmail}</a>
+                        ) : item.text}</p>
                     </div>
                   </div>
                 ))}
@@ -646,8 +652,9 @@ const LandingPage = () => {
               <h4 className="font-semibold mb-3 md:mb-4 text-sm md:text-base">Contact Info</h4>
               <ul className="space-y-2 md:space-y-3 text-xs md:text-sm text-background/70">
                 <li className="flex items-start gap-2"><MapPin size={14} className="mt-0.5 flex-shrink-0" /> AL Hamra Industrial Zone-FZ, Ras Al Khaimah, UAE</li>
+                <li className="flex items-start gap-2"><MapPin size={14} className="mt-0.5 flex-shrink-0" /> {dubaiAddress}</li>
                 <li className="flex items-center gap-2"><Phone size={14} /> +971 542423283</li>
-                <li className="flex items-center gap-2"><Mail size={14} /> equatorialitservice@gmail.com</li>
+                <li className="flex items-center gap-2"><Mail size={14} /> <a className="break-all hover:underline" href={`mailto:${contactEmail}`}>{contactEmail}</a></li>
               </ul>
             </div>
           </div>

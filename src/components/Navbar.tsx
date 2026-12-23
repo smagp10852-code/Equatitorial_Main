@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Menu, X } from "lucide-react";
-import logo from "../assets/images/logo.png";
+import logo from "../assets/images/eqalogo.png";
 
 const navLinks = [
   { name: "Home", href: "#home" },
@@ -89,14 +89,19 @@ const Navbar = () => {
           <button
             type="button"
             onClick={() => scrollToSection("#home")}
-            className="flex items-center py-3 md:py-4 focus:outline-none"
+            className="flex items-center py-2"
             aria-label="Equatorial IT Home"
           >
-            <img
-              src={logo}
-              alt="Equatorial IT"
-              className="h-16 md:h-20 lg:h-24 w-auto object-contain"
-            />
+            {/* Center the artwork within the transparent 1980 × 2000 canvas. */}
+            <span className="relative block size-[60px] md:size-[70px] lg:size-[80px] overflow-hidden">
+              <img
+                src={logo}
+                alt="Equatorial IT Services FZ-LLC"
+                width={1980}
+                height={2000}
+                className="absolute w-[154%] max-w-none h-auto left-[-25%] top-[-21.5%]"
+              />
+            </span>
           </button>
 
           {/* ================= DESKTOP MENU ================= */}
@@ -111,7 +116,7 @@ const Navbar = () => {
                   key={link.href}
                   type="button"
                   onClick={() => scrollToSection(link.href)}
-                  className={`px-5 xl:px-6 py-5 text-sm md:text-base font-medium transition-all duration-300 ${
+                  className={`rounded-lg px-4 xl:px-5 py-2.5 text-sm xl:text-base font-medium transition-all duration-300 ${
                     isActive
                       ? "text-white"
                       : "text-white/70 hover:text-white"
@@ -131,7 +136,7 @@ const Navbar = () => {
             <button
               type="button"
               onClick={() => scrollToSection("#contact")}
-              className="ml-4 px-6 xl:px-8 py-3 text-sm md:text-base font-bold text-white rounded-sm transition-all duration-300 hover:brightness-110"
+              className="ml-4 px-5 xl:px-6 py-2.5 text-sm xl:text-base font-semibold text-white rounded-lg transition-all duration-300 hover:brightness-110"
               style={{
                 background:
                   "linear-gradient(135deg, hsl(25 85% 55%) 0%, hsl(20 80% 50%) 100%)",
