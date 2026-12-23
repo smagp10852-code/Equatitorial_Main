@@ -31,10 +31,7 @@ const Navbar = () => {
       for (const section of sections) {
         const element = document.getElementById(section);
 
-        if (
-          element &&
-          scrollPosition >= element.offsetTop - 180
-        ) {
+        if (element && scrollPosition >= element.offsetTop - 180) {
           setActiveSection(section);
           break;
         }
@@ -84,29 +81,39 @@ const Navbar = () => {
         }}
       >
         <div className="container mx-auto px-4 flex items-center justify-between">
-
           {/* ================= LOGO ================= */}
+
           <button
             type="button"
             onClick={() => scrollToSection("#home")}
-            className="flex items-center py-2"
-            aria-label="Equatorial IT Home"
+            className="flex items-center gap-2 md:gap-3 py-1"
+            aria-label="Equatorial IT Services Home"
           >
-            {/* Center the artwork within the transparent 1980 × 2000 canvas. */}
-            <span className="relative block size-[60px] md:size-[70px] lg:size-[80px] overflow-hidden">
+            {/* Logo */}
+            <span className="relative block size-[60px] md:size-[70px] lg:size-[80px] overflow-hidden shrink-0">
               <img
                 src={logo}
-                alt="Equatorial IT Services FZ-LLC"
+                alt="Equatorial IT Services"
                 width={1980}
                 height={2000}
                 className="absolute w-[154%] max-w-none h-auto left-[-25%] top-[-21.5%]"
               />
             </span>
+
+            {/* Company Name */}
+            <div className="flex flex-col items-start text-left leading-tight">
+              <span className="font-display text-xl md:text-2xl lg:text-[28px] font-bold text-white tracking-wide">
+                Equatorial
+              </span>
+
+              <span className="text-xs md:text-sm lg:text-base font-semibold text-[#FFC107] uppercase tracking-[0.22em]">
+                IT Services
+              </span>
+            </div>
           </button>
 
           {/* ================= DESKTOP MENU ================= */}
           <div className="hidden lg:flex items-center">
-
             {navLinks.map((link) => {
               const sectionId = link.href.replace("#", "");
               const isActive = activeSection === sectionId;
@@ -117,14 +124,10 @@ const Navbar = () => {
                   type="button"
                   onClick={() => scrollToSection(link.href)}
                   className={`rounded-lg px-4 xl:px-5 py-2.5 text-sm xl:text-base font-medium transition-all duration-300 ${
-                    isActive
-                      ? "text-white"
-                      : "text-white/70 hover:text-white"
+                    isActive ? "text-white" : "text-white/70 hover:text-white"
                   }`}
                   style={{
-                    background: isActive
-                      ? "hsl(180 40% 35%)"
-                      : "transparent",
+                    background: isActive ? "hsl(180 40% 35%)" : "transparent",
                   }}
                 >
                   {link.name}
@@ -149,9 +152,7 @@ const Navbar = () => {
           {/* ================= MOBILE MENU BUTTON ================= */}
           <button
             type="button"
-            onClick={() =>
-              setIsMobileMenuOpen((previous) => !previous)
-            }
+            onClick={() => setIsMobileMenuOpen((previous) => !previous)}
             className="lg:hidden p-3 text-white focus:outline-none"
             aria-label={
               isMobileMenuOpen
@@ -160,11 +161,7 @@ const Navbar = () => {
             }
             aria-expanded={isMobileMenuOpen}
           >
-            {isMobileMenuOpen ? (
-              <X size={26} />
-            ) : (
-              <Menu size={26} />
-            )}
+            {isMobileMenuOpen ? <X size={26} /> : <Menu size={26} />}
           </button>
         </div>
 
@@ -193,20 +190,16 @@ const Navbar = () => {
               }}
             >
               <div className="p-4 flex flex-col gap-1">
-
                 {/* Mobile Links */}
                 {navLinks.map((link) => {
                   const sectionId = link.href.replace("#", "");
-                  const isActive =
-                    activeSection === sectionId;
+                  const isActive = activeSection === sectionId;
 
                   return (
                     <button
                       key={link.href}
                       type="button"
-                      onClick={() =>
-                        scrollToSection(link.href)
-                      }
+                      onClick={() => scrollToSection(link.href)}
                       className={`w-full px-4 py-3 rounded-md text-left text-base transition-all duration-200 ${
                         isActive
                           ? "text-white font-medium"
@@ -226,9 +219,7 @@ const Navbar = () => {
                 {/* Mobile CTA */}
                 <button
                   type="button"
-                  onClick={() =>
-                    scrollToSection("#contact")
-                  }
+                  onClick={() => scrollToSection("#contact")}
                   className="w-full text-center mt-3 py-3 rounded-md text-white font-bold text-base transition-all duration-300 hover:brightness-110"
                   style={{
                     background:
